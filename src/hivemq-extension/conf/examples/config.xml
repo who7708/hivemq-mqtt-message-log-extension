@@ -10,6 +10,8 @@
     <verbose>false</verbose>
     <payload>true</payload>
     <redact-password>false</redact-password>
+    <!-- Output format: 'plain-text' (default, human-readable) or 'json' (structured, for log aggregation tools) -->
+    <output-format>plain-text</output-format>
 
     <!--Event settings-->
     <publish-received>false</publish-received>
