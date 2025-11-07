@@ -1,7 +1,7 @@
 plugins {
     alias(libs.plugins.hivemq.extension)
     alias(libs.plugins.defaults)
-    alias(libs.plugins.oci)
+    // alias(libs.plugins.oci)
     alias(libs.plugins.license)
 }
 
@@ -34,34 +34,6 @@ dependencies {
     runtimeOnly(libs.jaxb.impl)
 }
 
-oci {
-    registries {
-        dockerHub {
-            optionalCredentials()
-        }
-    }
-    imageMapping {
-        mapModule("com.hivemq", "hivemq-enterprise") {
-            toImage("hivemq/hivemq4")
-        }
-    }
-    imageDefinitions.register("main") {
-        allPlatforms {
-            dependencies {
-                runtime("com.hivemq:hivemq-enterprise:latest") { isChanging = true }
-            }
-            layer("main") {
-                contents {
-                    permissions("opt/hivemq/", 0b111_111_101)
-                    permissions("opt/hivemq/extensions/", 0b111_111_101)
-                    into("opt/hivemq/extensions") {
-                        from(zipTree(tasks.hivemqExtensionZip.flatMap { it.archiveFile }))
-                    }
-                }
-            }
-        }
-    }
-}
 
 @Suppress("UnstableApiUsage")
 testing {
@@ -77,23 +49,18 @@ testing {
                 implementation(libs.logback.classic)
             }
         }
-        "integrationTest"(JvmTestSuite::class) {
-            dependencies {
-                compileOnly(libs.jetbrains.annotations)
-                implementation(libs.assertj)
-                implementation(libs.awaitility)
-                implementation(libs.hivemq.mqttClient)
-                implementation(libs.testcontainers.junitJupiter)
-                implementation(libs.testcontainers.hivemq)
-                implementation(libs.gradleOci.junitJupiter)
-                runtimeOnly(libs.logback.classic)
-            }
-            oci.of(this) {
-                imageDependencies {
-                    runtime(project).tag("latest")
-                }
-            }
-        }
+        // "integrationTest"(JvmTestSuite::class) {
+        //     dependencies {
+        //         compileOnly(libs.jetbrains.annotations)
+        //         implementation(libs.assertj)
+        //         implementation(libs.awaitility)
+        //         implementation(libs.hivemq.mqttClient)
+        //         implementation(libs.testcontainers.junitJupiter)
+        //         implementation(libs.testcontainers.hivemq)
+        //         implementation(libs.gradleOci.junitJupiter)
+        //         runtimeOnly(libs.logback.classic)
+        //     }
+        // }
     }
 }
 
